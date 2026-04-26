@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Flexbox</title>
+  <style>
+    /* =====================
+
+    ===================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f0;
+      color: #1a1a1a;
+    }
+
+    /* =====================
+
+    ===================== */
+    .seccion {
+      padding: 40px 32px;
+    }
+
+    .seccion-titulo {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9f0c0c8e;
+      margin-bottom: 16px;
+    }
+
+    /* =====================
+
+    ===================== */
+    nav.navbar {
+      display: flex;
+      /* activa flexbox */
+      justify-content: space-between;
+      /* logo a la izq, menú a la der */
+      align-items: center;
+      /* centra verticalmente */
+      background-color: #1a1a2e;
+      height: 70px;
+      width: 100%;
+      padding: 0 2rem;
+    }
+
+    .navbar-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #9b1708b4;
+      letter-spacing: 0.05em;
+    }
+
+    .navbar-menu {
+      display: flex;
+      /* opciones en fila */
+      align-items: center;
+      gap: 28px;
+      /* separación uniforme entre opciones */
+      list-style: none;
+    }
+
+    .navbar-menu a {
+      text-decoration: none;
+      /* sin subrayado */
+      color: #eb10103f;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .navbar-menu a:hover {
+      color: #ffffff;
+    }
+
+    /* =====================
+
+    ===================== */
+    .galeria {
+      display: flex;
+      /* activa flexbox */
+      flex-wrap: wrap;
+      /* baja a otra línea si no hay espacio */
+      justify-content: center;
+      /* centra las tarjetas */
+      gap: 20px;
+      /* separación entre tarjetas */
+    }
+
+    .tarjeta {
+      background-color: #96131379;
+      border: 1px solid #8706066d;
+      border-radius: 10px;
+      padding: 20px;
+      width: 200px;
+      /* ancho aproximado fijo */
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tarjeta h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #c309093b;
+    }
+
+    .tarjeta p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .tarjeta button {
+      background-color: #c80f0946;
+      color: #4d060655;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .tarjeta button:hover {
+      background-color: #2e2e4e;
+    }
+
+    /* =====================  
+    ===================== */
+    .hero {
+      display: flex;
+      /* activa flexbox */
+      justify-content: space-between;
+      /* espacio entre columnas */
+      align-items: center;
+      /* centra verticalmente */
+      gap: 40px;
+      /* separación entre bloques */
+      background-color: #705353;
+      border-radius: 12px;
+      padding: 48px 40px;
+      width: 100%;
+    }
+
+    .hero-texto {
+      flex: 1.5;
+      /* el bloque de texto ocupa más espacio */
+    }
+
+    .hero-texto h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .hero-texto p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .hero-texto button {
+      background-color: #1a1a2e;
+      color: #e0d7ff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .hero-texto button:hover {
+      background-color: #2e2e4e;
+    }
+
+    .hero-imagen {
+      flex: 1;
+      /* el bloque de imagen ocupa menos espacio */
+      background-color: #000009;
+      border-radius: 12px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2f2a51;
+      font-size: 14px;
+    }
+
+    /* =====================
+    
+    ===================== */
+    .hero-vertical {
+      display: flex;
+      flex-direction: column;
+      /* cambia el eje a vertical */
+      align-items: center;
+      /* centra horizontalmente */
+      gap: 32px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 48px 40px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .hero-vertical .hero-texto {
+      flex: none;
+      max-width: 560px;
+    }
+
+    .hero-vertical .hero-imagen {
+      width: 100%;
+      height: 160px;
+    }
+
+    .nota-vertical {
+      background-color: #eef0fb;
+      border-left: 4px solid #534ab7;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: #3c3489;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .nota-vertical strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================
+
+  ======================== -->
+  <nav class="navbar">
+    <span class="navbar-logo">MiSitio</span>
+    <ul class="navbar-menu">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Servicios</a></li>
+      <li><a href="#">Galería</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ========================
+
+  ======================== -->
+  <div class="seccion">
+    <p class="seccion-titulo">Ejercicio 2 </p>
+
+    <div class="galeria">
+
+      <div class="tarjeta">
+        <h3>Tarjeta 1</h3>
+        <p>Descripción breve del contenido de esta tarjeta.</p>
+        <button>Ver más</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Tarjeta 2</h3>
+        <p>Descripción breve del contenido de esta tarjeta.</p>
+        <button>Ver más</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Tarjeta 3</h3>
+        <p>Descripción breve del contenido de esta tarjeta.</p>
+        <button>Ver más</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Tarjeta 4</h3>
+        <p>Descripción breve del contenido de esta tarjeta.</p>
+        <button>Ver más</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Tarjeta 5</h3>
+        <p>Descripción breve del contenido de esta tarjeta.</p>
+        <button>Ver más</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Tarjeta 6</h3>
+        <p>Descripción breve del contenido de esta tarjeta.</p>
+        <button>Ver más</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Tarjeta 7</h3>
+        <p>Descripción breve del contenido de esta tarjeta.</p>
+        <button>Ver más</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Tarjeta 8</h3>
+        <p>Descripción breve del contenido de esta tarjeta.</p>
+        <button>Ver más</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================
+
+  ======================== -->
+  <div class="seccion">
+    <p class="seccion-titulo">Ejercicio 3 </p>
+
+    <div class="hero">
+
+      <div class="hero-texto">
+        <h1>Bienvenido a MiSitio</h1>
+        <button>Empezar ahora</button>
+      </div>
+
+      <div class="hero-imagen">
+        imagen / recuadro
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================
+
+  ======================== -->
+  <div class="seccion">
+    <p class="seccion-titulo">Actividad </p>
+
+    <div class="hero-vertical">
+
+      <div class="hero-texto">
+        <h1>Bienvenido a MiSitio</h1>
+
+        <button>Empezar ahora</button>
+      </div>
+
+
+</body>
+
+</html>
